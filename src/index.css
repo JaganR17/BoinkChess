@@ -1,0 +1,467 @@
+@import "tailwindcss";
+@import "chessground/assets/chessground.base.css";
+@import "chessground/assets/chessground.brown.css";
+@import "chessground/assets/chessground.cburnett.css";
+
+:root {
+  color-scheme: dark;
+  /* Boink — Paper-Cut Duo Halftone print-studio palette */
+  --bg-deep: #101113;
+  --bg-canvas: #141517;
+  --bg-pane: #17181b;
+  --bg-hover: #1f2125;
+  --bg-active: #26292e;
+  --rule: rgba(237, 234, 226, 0.14);
+  --rule-strong: rgba(237, 234, 226, 0.28);
+  --ink-primary: #edeae2;
+  --ink-secondary: #b5b1a7;
+  --ink-muted: #848179;
+  --ink-black: #0c0d0e;
+  --accent: #3fb984;
+  --accent-dim: rgba(63, 185, 132, 0.16);
+  --accent-paper: #edeae2;
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-deep);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  background-color: var(--bg-pane);
+  color: var(--ink-primary);
+}
+
+/* Paper-cut duo halftone dot canvas behind the board */
+.stage-canvas {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(rgba(237, 234, 226, 0.11) 1.05px, transparent 1.15px),
+    radial-gradient(rgba(237, 234, 226, 0.045) 1px, transparent 1.1px);
+  background-size: 16px 16px, 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Very light halftone dot wash for the right inspector & import modal body */
+.pane-halftone-dots {
+  background-color: var(--bg-pane);
+  background-image:
+    radial-gradient(rgba(237, 234, 226, 0.055) 0.9px, transparent 1px),
+    radial-gradient(rgba(237, 234, 226, 0.025) 0.85px, transparent 0.95px);
+  background-size: 16px 16px, 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Subtle halftone header wash inside the right inspector pane */
+.pane-halftone-header {
+  background-color: var(--bg-pane);
+  background-image: radial-gradient(rgba(237, 234, 226, 0.065) 0.9px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Tactile die-cut zine print sheet block (sharp bone hairline + hard offset ink shadow) */
+.cut-sheet {
+  background-color: #1c1e21;
+  border: 1.5px solid rgba(237, 234, 226, 0.3);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 #050506;
+}
+
+.cut-sheet-strong {
+  background-color: #1c1e21;
+  border: 1.5px solid var(--ink-primary);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 #050506;
+}
+
+/* Tactile stamp toggle button */
+.cut-stamp-btn {
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #050506;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 100ms cubic-bezier(0.16, 1, 0.3, 1), background-color 110ms ease, color 110ms ease;
+}
+.cut-stamp-btn:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #050506;
+}
+.cut-stamp-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #050506;
+}
+
+/* Paper-cut halftone wordmark styling for Boink (Bungee cutout tiles) */
+.boink-wordmark {
+  font-family: 'Bungee', var(--font-display), sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+  user-select: none;
+}
+
+.boink-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  min-width: 22px;
+  padding: 0 4px;
+  font-size: 19px;
+  line-height: 1;
+  color: #0e0f11;
+  background-color: #edeae2;
+  background-image:
+    radial-gradient(rgba(12, 13, 14, 0.16) 0.72px, transparent 0.82px),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(12, 13, 14, 0.08) 100%);
+  background-size: 4px 4px, 100% 100%;
+  border: 1.5px solid #0b0c0d;
+  border-radius: 1.5px;
+  box-shadow: 2.5px 2.5px 0 #050506;
+  text-shadow: 0.75px 0.75px 0 rgba(237, 234, 226, 0.45);
+}
+
+.boink-tile-ink {
+  color: #edeae2;
+  background-color: #16171a;
+  background-image:
+    radial-gradient(rgba(237, 234, 226, 0.18) 0.7px, transparent 0.8px),
+    linear-gradient(155deg, rgba(237, 234, 226, 0.06) 0%, rgba(0, 0, 0, 0.22) 100%);
+  background-size: 4px 4px, 100% 100%;
+  border: 1.5px solid #edeae2;
+  box-shadow: 2.5px 2.5px 0 #050506;
+  text-shadow: 1.25px 1.25px 0 #050506;
+}
+
+/* Paper-cut tactile offset button — screen-printed halftone texture + hard shadow */
+.cut-btn-primary {
+  background-color: var(--ink-primary);
+  background-image:
+    radial-gradient(rgba(12, 13, 14, 0.13) 0.7px, transparent 0.8px),
+    radial-gradient(rgba(12, 13, 14, 0.06) 0.65px, transparent 0.75px);
+  background-size: 5px 5px, 10px 10px;
+  background-position: 0 0, 2.5px 2.5px;
+  color: var(--ink-black);
+  border: 1.5px solid var(--ink-black);
+  box-shadow: 3px 3px 0 #050506;
+  border-radius: 2px;
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1), background-color 110ms ease;
+}
+.cut-btn-primary:hover:not(:disabled) {
+  background-color: #f6f4ee;
+  background-image:
+    radial-gradient(rgba(12, 13, 14, 0.1) 0.7px, transparent 0.8px),
+    radial-gradient(rgba(12, 13, 14, 0.045) 0.65px, transparent 0.75px);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #050506;
+}
+.cut-btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #050506;
+}
+
+/* Secondary paper-cut control with crisp bone hairline + offset ink shadow */
+.cut-btn-ghost {
+  background-color: transparent;
+  color: var(--ink-secondary);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+.cut-btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  color: var(--ink-primary);
+  border-color: var(--rule);
+}
+
+/* Paper-cut board frame with crisp offset registration ticks + hard print shadow */
+.board-paper-frame {
+  position: relative;
+  box-shadow: 5px 5px 0 #060607;
+  border: 2px solid var(--ink-primary);
+  border-radius: 2px;
+}
+
+.board-frame-ticks {
+  position: relative;
+}
+.board-frame-ticks::before,
+.board-frame-ticks::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  pointer-events: none;
+  opacity: 0.52;
+  background:
+    linear-gradient(to right, var(--ink-primary) 11px, transparent 11px) 0 0 / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, var(--ink-primary) 11px, transparent 11px) 0 0 / 1.5px 100% no-repeat,
+    linear-gradient(to left, var(--ink-primary) 11px, transparent 11px) 100% 0 / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, var(--ink-primary) 11px, transparent 11px) 100% 0 / 1.5px 100% no-repeat;
+}
+.board-frame-ticks::after {
+  background:
+    linear-gradient(to right, var(--ink-primary) 11px, transparent 11px) 0 100% / 100% 1.5px no-repeat,
+    linear-gradient(to top, var(--ink-primary) 11px, transparent 11px) 0 100% / 1.5px 100% no-repeat,
+    linear-gradient(to left, var(--ink-primary) 11px, transparent 11px) 100% 100% / 100% 1.5px no-repeat,
+    linear-gradient(to top, var(--ink-primary) 11px, transparent 11px) 100% 100% / 1.5px 100% no-repeat;
+}
+
+/* Razor-thin dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(237, 234, 226, 0.18) transparent;
+}
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(237, 234, 226, 0.18);
+  border-radius: 0;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(237, 234, 226, 0.34);
+}
+
+/* Signature default board theme: Halftone Print ("press") */
+.board-theme-press cg-board {
+  background-color: #d6d2c7 !important;
+  background-image:
+    radial-gradient(rgba(11, 12, 13, 0.16) 0.75px, transparent 0.85px),
+    conic-gradient(
+      #2f3237 90deg,
+      #d6d2c7 90deg 180deg,
+      #2f3237 180deg 270deg,
+      #d6d2c7 270deg
+    ) !important;
+  background-size: 5px 5px, 25% 25% !important;
+}
+
+/* Custom upright halftone cutout sticker pieces for the signature "press" theme
+ * Scoped to `.board-theme-press piece` (not just `cg-board`) so Chessground's
+ * ghost/drag layers never fall back to the old cburnett icons. */
+.board-theme-press piece.white.king { background-image: url('/pieces/wK.svg?v=4') !important; }
+.board-theme-press piece.white.queen { background-image: url('/pieces/wQ.svg?v=4') !important; }
+.board-theme-press piece.white.rook { background-image: url('/pieces/wR.svg?v=4') !important; }
+.board-theme-press piece.white.bishop { background-image: url('/pieces/wB.svg?v=4') !important; }
+.board-theme-press piece.white.knight { background-image: url('/pieces/wN.svg?v=4') !important; }
+.board-theme-press piece.white.pawn { background-image: url('/pieces/wP.svg?v=4') !important; }
+
+.board-theme-press piece.black.king { background-image: url('/pieces/bK.svg?v=4') !important; }
+.board-theme-press piece.black.queen { background-image: url('/pieces/bQ.svg?v=4') !important; }
+.board-theme-press piece.black.rook { background-image: url('/pieces/bR.svg?v=4') !important; }
+.board-theme-press piece.black.bishop { background-image: url('/pieces/bB.svg?v=4') !important; }
+.board-theme-press piece.black.knight { background-image: url('/pieces/bN.svg?v=4') !important; }
+.board-theme-press piece.black.pawn { background-image: url('/pieces/bP.svg?v=4') !important; }
+
+/* Remove leftover drag ghost shadow when picking up a piece */
+.board-theme-press piece.ghost {
+  display: none !important;
+}
+
+.board-theme-press cg-board piece.white,
+.board-theme-press cg-board piece.black {
+  filter: drop-shadow(2px 2px 0 rgba(11, 12, 13, 0.36));
+}
+
+.board-theme-slate cg-board {
+  background-image:
+    conic-gradient(
+      #4a5461 90deg,
+      #b2bac2 90deg 180deg,
+      #4a5461 180deg 270deg,
+      #b2bac2 270deg
+    ) !important;
+  background-size: 25% 25% !important;
+}
+
+.board-theme-walnut cg-board {
+  background-image:
+    conic-gradient(
+      #6f5341 90deg,
+      #cbb9a3 90deg 180deg,
+      #6f5341 180deg 270deg,
+      #cbb9a3 270deg
+    ) !important;
+  background-size: 25% 25% !important;
+}
+
+.board-theme-olive cg-board {
+  background-image:
+    conic-gradient(
+      #596e52 90deg,
+      #cfd3c3 90deg 180deg,
+      #596e52 180deg 270deg,
+      #cfd3c3 270deg
+    ) !important;
+  background-size: 25% 25% !important;
+}
+
+.cg-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Right-click square highlight: full solid Chess.com coral-red square (no circle) */
+.cg-wrap svg.cg-shapes circle {
+  display: none !important;
+}
+
+.cg-wrap cg-board square.right-click-red {
+  background-color: rgba(235, 97, 80, 0.72) !important;
+}
+
+/* Hide native straight diagonal lines for knight L-arrows (drawn by L-arrow SVG overlay) */
+.cg-wrap svg.cg-shapes line[cgHash*="hidden-"],
+.cg-wrap svg.cg-shapes line[marker-end*="arrowhead-h"] {
+  display: none !important;
+}
+
+.cg-wrap cg-board square.last-move {
+  background-color: rgba(63, 185, 132, 0.34);
+}
+
+.board-theme-press .cg-wrap cg-board square.last-move {
+  background-color: rgba(63, 185, 132, 0.36);
+}
+
+.board-theme-walnut .cg-wrap cg-board square.last-move {
+  background-color: rgba(234, 179, 8, 0.3);
+}
+
+.board-theme-olive .cg-wrap cg-board square.last-move {
+  background-color: rgba(234, 199, 77, 0.34);
+}
+
+.cg-wrap cg-board square.selected {
+  background-color: rgba(224, 90, 58, 0.36);
+}
+
+.cg-wrap cg-board square.move-dest {
+  background: radial-gradient(rgba(11, 12, 13, 0.36) 19%, transparent 20%);
+}
+
+.cg-wrap cg-board square.oc.move-dest {
+  background: radial-gradient(transparent 0%, transparent 78%, rgba(11, 12, 13, 0.36) 79%);
+}
+
+.cg-wrap coords {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.cg-wrap coords.files {
+  bottom: 2px;
+}
+
+.cg-wrap coords.ranks {
+  left: 2px;
+  top: 2px;
+}
+
+.board-theme-press .cg-wrap coords.ranks :nth-child(even),
+.board-theme-press .cg-wrap coords.files :nth-child(odd) {
+  color: rgba(237, 234, 226, 0.9);
+}
+.board-theme-press .cg-wrap coords.ranks :nth-child(odd),
+.board-theme-press .cg-wrap coords.files :nth-child(even) {
+  color: rgba(18, 19, 22, 0.88);
+}
+
+.board-theme-slate .cg-wrap coords.ranks :nth-child(even),
+.board-theme-slate .cg-wrap coords.files :nth-child(odd) {
+  color: rgba(242, 245, 248, 0.78);
+}
+.board-theme-slate .cg-wrap coords.ranks :nth-child(odd),
+.board-theme-slate .cg-wrap coords.files :nth-child(even) {
+  color: rgba(20, 24, 30, 0.74);
+}
+
+.board-theme-walnut .cg-wrap coords.ranks :nth-child(even),
+.board-theme-walnut .cg-wrap coords.files :nth-child(odd) {
+  color: rgba(247, 238, 224, 0.8);
+}
+.board-theme-walnut .cg-wrap coords.ranks :nth-child(odd),
+.board-theme-walnut .cg-wrap coords.files :nth-child(even) {
+  color: rgba(66, 44, 28, 0.76);
+}
+
+.board-theme-olive .cg-wrap coords.ranks :nth-child(even),
+.board-theme-olive .cg-wrap coords.files :nth-child(odd) {
+  color: rgba(244, 246, 238, 0.82);
+}
+.board-theme-olive .cg-wrap coords.ranks :nth-child(odd),
+.board-theme-olive .cg-wrap coords.files :nth-child(even) {
+  color: rgba(48, 60, 44, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-secondary);
+  background: var(--bg-pane);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 2px 0 rgba(237, 234, 226, 0.16);
+}
