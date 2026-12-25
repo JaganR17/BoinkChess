@@ -68,11 +68,22 @@ export function ReviewPanel({
   liveEnabled,
   onToggleLive,
 }: ReviewPanelProps) {
+  const movesListRef = useRef<HTMLDivElement | null>(null);
   const activeMoveRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (activeMoveRef.current) {
-      activeMoveRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const container = movesListRef.current;
+    const el = activeMoveRef.current;
+    if (!container || !el) return;
+    // Scroll only inside the Moves box — never hijack page scroll on mobile
+    const elTop = el.offsetTop;
+    const elBottom = elTop + el.offsetHeight;
+    const viewTop = container.scrollTop;
+    const viewBottom = viewTop + container.clientHeight;
+    if (elTop < viewTop) {
+      container.scrollTo({ top: elTop, behavior: 'smooth' });
+    } else if (elBottom > viewBottom) {
+      container.scrollTo({ top: elBottom - container.clientHeight, behavior: 'smooth' });
     }
   }, [currentPly]);
 
@@ -387,7 +398,10 @@ export function ReviewPanel({
               </span>
             </div>
           ) : (
-            <div className="cut-sheet max-h-[250px] overflow-y-auto divide-y divide-[var(--rule)]">
+            <div
+              ref={movesListRef}
+              className="cut-sheet relative max-h-[250px] overflow-y-auto divide-y divide-[var(--rule)]"
+            >
               {pairs.map((pair) => (
                 <div
                   key={pair.num}

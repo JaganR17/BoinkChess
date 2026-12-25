@@ -211,36 +211,12 @@ select {
   border-color: var(--rule);
 }
 
-/* Paper-cut board frame with crisp offset registration ticks + hard print shadow */
+/* Paper-cut board frame with crisp bone border + hard print shadow */
 .board-paper-frame {
   position: relative;
   box-shadow: 5px 5px 0 #060607;
   border: 2px solid var(--ink-primary);
   border-radius: 2px;
-}
-
-.board-frame-ticks {
-  position: relative;
-}
-.board-frame-ticks::before,
-.board-frame-ticks::after {
-  content: '';
-  position: absolute;
-  inset: -9px;
-  pointer-events: none;
-  opacity: 0.52;
-  background:
-    linear-gradient(to right, var(--ink-primary) 11px, transparent 11px) 0 0 / 100% 1.5px no-repeat,
-    linear-gradient(to bottom, var(--ink-primary) 11px, transparent 11px) 0 0 / 1.5px 100% no-repeat,
-    linear-gradient(to left, var(--ink-primary) 11px, transparent 11px) 100% 0 / 100% 1.5px no-repeat,
-    linear-gradient(to bottom, var(--ink-primary) 11px, transparent 11px) 100% 0 / 1.5px 100% no-repeat;
-}
-.board-frame-ticks::after {
-  background:
-    linear-gradient(to right, var(--ink-primary) 11px, transparent 11px) 0 100% / 100% 1.5px no-repeat,
-    linear-gradient(to top, var(--ink-primary) 11px, transparent 11px) 0 100% / 1.5px 100% no-repeat,
-    linear-gradient(to left, var(--ink-primary) 11px, transparent 11px) 100% 100% / 100% 1.5px no-repeat,
-    linear-gradient(to top, var(--ink-primary) 11px, transparent 11px) 100% 100% / 1.5px 100% no-repeat;
 }
 
 /* Razor-thin dark scrollbars */

@@ -370,7 +370,7 @@ export function ChessBoardStage({
     : userKnightArrows;
 
   return (
-    <div className={`board-frame-ticks relative aspect-square w-full select-none board-theme-${boardTheme}`}>
+    <div className={`relative aspect-square w-full select-none board-theme-${boardTheme}`}>
       <div
         ref={containerRef}
         className="board-paper-frame h-full w-full"

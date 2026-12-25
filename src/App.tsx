@@ -827,7 +827,7 @@ export default function App() {
                 accuracy={topPlayer.accuracy}
               />
 
-              <div className="flex w-full items-stretch gap-2.5">
+              <div className="flex w-full items-stretch gap-4">
                 <div className="self-stretch">
                   <EvalBar score={activeScore} orientation={orientation} />
                 </div>
@@ -991,7 +991,7 @@ function PlayerBar({
   accuracy?: number;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 pl-8 sm:pl-9">
+    <div className="flex items-center justify-between gap-3 pl-10 sm:pl-11">
       <div className="flex min-w-0 items-center gap-2">
         <span
           className={`inline-block h-2 w-2 shrink-0 ${
